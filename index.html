@@ -12,64 +12,19 @@
 <style>
 html,body{height:100%;margin:0}
 body{background:linear-gradient(160deg,#0b7444,#033a21);color:#fff;font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
-main{max-width:380px;width:100%}
 img{width:132px;height:132px;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 h1{font-weight:300;font-size:40px;margin:22px 0 6px;letter-spacing:-.5px}
-p{margin:0 0 22px;color:#a6f2c9}
-a,button{display:block;width:100%;box-sizing:border-box;border:0;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;padding:16px 20px;border-radius:999px;text-decoration:none;cursor:pointer;margin:0 0 12px}
-.um{background:#060807;color:#fff}
-.dois{background:rgba(255,255,255,.12);color:#fff}
-.tres{background:none;color:#a6f2c9;font-weight:500;font-size:15px;text-decoration:underline;padding:8px}
-small{display:block;color:#a6f2c9;opacity:.85;font-size:14px;margin-top:8px}
-[hidden]{display:none!important}
+p{margin:0 0 26px;color:#a6f2c9}
+a{display:inline-block;background:#060807;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:999px}
 </style>
 </head>
 <body>
 <main>
  <img src="icone-512.png?v=3" alt="">
  <h1>Lucro</h1>
- <p id="txt">Abrindo seu painel…</p>
- <div id="opcoes" hidden>
-  <a id="nav" class="um" href="#">Abrir no Chrome</a>
-  <button id="copiar" class="dois" type="button">Copiar o link</button>
-  <a id="ir" class="tres" href="https://claude.ai/artifact/QhTi4PVRmmehU2KhqtGQcq">Tentar abrir aqui mesmo</a>
-  <small id="dica"></small>
- </div>
+ <p>Abrindo seu painel…</p>
+ <a id="ir" href="https://claude.ai/artifact/QhTi4PVRmmehU2KhqtGQcq">Abrir o painel</a>
 </main>
-<script>
-(function(){
-  var URL_APP='https://claude.ai/artifact/QhTi4PVRmmehU2KhqtGQcq';
-  var ua=navigator.userAgent||'';
-  var ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var android=/Android/i.test(ua);
-  // Navegadores de dentro de outros apps (WhatsApp, Instagram, Facebook, Claude, Telegram, TikTok...)
-  var dentroDeApp=(ios||android)&&/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|TikTok|musical_ly|BytedanceWebview|Snapchat|Pinterest|Twitter|; wv\)|WebView|Claude/i.test(ua)||(ios&&!/Safari\//.test(ua));
-  var chromeDeVerdade=android&&/Chrome\/\d+/.test(ua)&&!/SamsungBrowser|EdgA|OPR|Opera|Firefox|YaBrowser|MiuiBrowser|HeyTap|UCBrowser|; wv\)|Version\/4\.0/i.test(ua);
-  var precisaTrocar=dentroDeApp||(android&&!chromeDeVerdade);
-
-  if(!precisaTrocar){
-    setTimeout(function(){location.replace(URL_APP)},350);
-    return;
-  }
-
-  var nav=document.getElementById('nav'),dica=document.getElementById('dica');
-  document.getElementById('txt').textContent='Este navegador não abre o seu painel. Toque no botão para abrir no '+(ios?'Safari':'Chrome')+'.';
-  if(ios){
-    nav.textContent='Abrir no Safari';
-    nav.href='x-safari-'+URL_APP;
-    dica.textContent='Se não abrir: toque em ··· ou no ícone de compartilhar e escolha "Abrir no Safari". Ou copie o link e cole no Safari.';
-  }else{
-    nav.href='intent://'+URL_APP.replace('https://','')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(URL_APP)+';end';
-    dica.textContent='Se não abrir: toque nos ⋮ e escolha "Abrir no Chrome". Ou copie o link e cole no Chrome.';
-  }
-  document.getElementById('copiar').onclick=function(){
-    var b=this;
-    function ok(){b.textContent='Link copiado! Cole no '+(ios?'Safari':'Chrome');}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_APP).then(ok,velho);}else{velho();}
-    function velho(){var t=document.createElement('textarea');t.value=URL_APP;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(e){prompt('Copie o link:',URL_APP);}document.body.removeChild(t);}
-  };
-  document.getElementById('opcoes').hidden=false;
-})();
-</script>
+<script>setTimeout(function(){location.replace(document.getElementById('ir').href)},350)</script>
 </body>
 </html>
